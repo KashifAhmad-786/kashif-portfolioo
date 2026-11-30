@@ -47,7 +47,7 @@ export default function Chatbot() {
     {
       id: 0,
       role: "assistant",
-      content: "Hi! I’m Kashif’s AI assistant. Ask me about his skills, projects, or experience.",
+      content: "Hi! I’m Portfolio based AI assistant. Ask me about his skills, projects, or experience.",
     },
   ]);
   const conversationRef = useRef<HTMLDivElement>(null);
@@ -148,7 +148,7 @@ export default function Chatbot() {
                 <Bot size={21} />
               </div>
               <div>
-                <h2 className="text-sm font-semibold text-white">Kashif&apos;s AI Assistant</h2>
+                <h2 className="text-sm font-semibold text-white">AI Assistant</h2>
                 <p className="mt-0.5 flex items-center gap-1.5 text-xs text-[#8888AA]">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                   Here to help
@@ -229,7 +229,7 @@ export default function Chatbot() {
               </button>
             </div>
             <p className="mt-2 text-center text-[10px] text-[#77778d]">
-              AI responses may not always be accurate.
+              RAG-powered assistant for Kashif portfolio
             </p>
           </form>
         </section>
