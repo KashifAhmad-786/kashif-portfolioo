@@ -1,100 +1,115 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { SKILLS } from "@/lib/data";
-import { FolderOpen, FileText } from "lucide-react";
+import { SKILLS, PERSONAL } from "@/lib/data";
+import {
+  FolderOpen,
+  Download,
+  Layout,
+  Server,
+  Database,
+  Wrench,
+  Cpu,
+  Users,
+  Monitor,
+  Plug,
+  Bot,
+  Workflow,
+  GitBranch,
+} from "lucide-react";
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+const CATEGORY_ICONS: Record<string, React.ReactNode> = {
+  layout: <Layout size={18} strokeWidth={1.5} />,
+  server: <Server size={18} strokeWidth={1.5} />,
+  database: <Database size={18} strokeWidth={1.5} />,
+  wrench: <Wrench size={18} strokeWidth={1.5} />,
+  cpu: <Cpu size={18} strokeWidth={1.5} />,
+  users: <Users size={18} strokeWidth={1.5} />,
+  bot: <Bot size={18} strokeWidth={1.5} />,
+  workflow: <Workflow size={18} strokeWidth={1.5} />,
+  gitbranch: <GitBranch size={18} strokeWidth={1.5} />,
+};
+
+const HIGHLIGHTS = [
+  { icon: <Monitor size={18} strokeWidth={1.5} />, text: "20+ responsive React/Next.js pages built" },
+  { icon: <Plug size={18} strokeWidth={1.5} />, text: "Multiple REST APIs integrated across projects" },
+  { icon: <Database size={18} strokeWidth={1.5} />, text: "MongoDB Atlas databases for production apps" },
+  { icon: <Cpu size={18} strokeWidth={1.5} />, text: "AI tools used daily to accelerate development" },
+];
 
 export default function Skills() {
   return (
-    <section id="skills" className="section-padding relative overflow-hidden">
-      <div className="orb orb-cyan w-80 h-80 top-1/2 left-[-150px] opacity-10" />
-
+    <section id="skills" className="section-padding relative bg-[#0B0F0F] border-b border-white/[0.06]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-
         {/* Title */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
+          transition={{ duration: 0.45, ease: EASE }}
           className="text-center mb-16"
         >
-          <p className="text-sm font-semibold uppercase tracking-widest mb-3" style={{ color: "#6C63FF" }}>
-            — Technical Skills —
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-bold" style={{ fontFamily: "'Outfit', sans-serif" }}>
+          <p className="section-eyebrow">Technical skills</p>
+          <h2 className="text-3xl sm:text-4xl font-semibold text-[#F2F5F4]">
             Skills Focused on{" "}
-            <span className="gradient-text">Modern Web Development</span>
+            <span className="text-[#7FB5B7]">Modern Web Development</span>
           </h2>
-          <p className="mt-4 max-w-xl mx-auto text-sm" style={{ color: "#8888AA" }}>
+          <p className="mt-4 max-w-xl mx-auto text-sm text-[#9EABAA]">
             A curated stack for building scalable, production-ready applications from UI to database.
           </p>
         </motion.div>
 
-        {/* Skills grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+        {/* Skills Grid */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
           {SKILLS.map((group, gi) => (
             <motion.div
               key={group.category}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: gi * 0.08 }}
-              className="glass-card p-6"
+              transition={{ duration: 0.4, delay: gi * 0.05, ease: EASE }}
+              className="surface-card p-6"
             >
-              {/* Category header */}
+              {/* Category Header */}
               <div className="flex items-center gap-3 mb-5">
-                <div
-                  className="w-10 h-10 rounded-xl flex items-center justify-center text-xl"
-                  style={{ background: `linear-gradient(135deg,rgba(108,99,255,0.2),rgba(0,212,255,0.1))`, border: "1px solid rgba(108,99,255,0.2)" }}
-                >
-                  {group.icon}
+                <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-[#153C3E] border border-[#266367] text-[#F2F5F4]">
+                  {CATEGORY_ICONS[group.icon] ?? <Layout size={18} strokeWidth={1.5} />}
                 </div>
                 <div>
-                  <h3 className="font-semibold text-sm" style={{ color: "#F0F0FF", fontFamily: "'Outfit', sans-serif" }}>
-                    {group.category}
-                  </h3>
-                  <p className="text-xs" style={{ color: "#8888AA" }}>{group.items.length} skills</p>
+                  <h3 className="font-semibold text-sm text-[#F2F5F4]">{group.category}</h3>
+                  <p className="text-xs text-[#707E7E]">{group.items.length} skills</p>
                 </div>
               </div>
 
-              {/* Skill badges */}
+              {/* Skill Badges */}
               <div className="flex flex-wrap gap-2">
-                {group.items.map((skill, si) => (
-                  <motion.span
-                    key={skill}
-                    initial={{ opacity: 0, scale: 0.85 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.3, delay: gi * 0.06 + si * 0.04 }}
-                    className="tech-badge cursor-default"
-                  >
+                {group.items.map((skill) => (
+                  <span key={skill} className="tech-badge cursor-default">
                     {skill}
-                  </motion.span>
+                  </span>
                 ))}
               </div>
             </motion.div>
           ))}
         </div>
 
-        {/* Metrics strip */}
+        {/* Highlights Strip */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="glass-card p-6"
-          style={{ border: "1px solid rgba(108,99,255,0.2)" }}
+          transition={{ duration: 0.45, ease: EASE }}
+          className="surface-card p-6"
         >
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
-            {[
-              { emoji: "🖥️", text: "20+ responsive React/Next.js pages built" },
-              { emoji: "🔌", text: "Multiple REST APIs integrated across projects" },
-              { emoji: "🍃", text: "MongoDB Atlas databases for production apps" },
-              { emoji: "🤖", text: "AI tools used daily to accelerate development" },
-            ].map((item) => (
-              <div key={item.text} className="flex flex-col items-center gap-2">
-                <span className="text-2xl">{item.emoji}</span>
-                <span className="text-xs leading-snug" style={{ color: "#8888AA" }}>{item.text}</span>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {HIGHLIGHTS.map((item) => (
+              <div key={item.text} className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-lg flex-shrink-0 flex items-center justify-center bg-[#153C3E] border border-[#266367] text-[#F2F5F4]">
+                  {item.icon}
+                </div>
+                <span className="text-xs leading-snug text-[#9EABAA]">{item.text}</span>
               </div>
             ))}
           </div>
@@ -105,24 +120,25 @@ export default function Skills() {
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.4 }}
-          className="flex justify-center gap-4 mt-10"
+          transition={{ duration: 0.4, delay: 0.15, ease: EASE }}
+          className="flex flex-wrap justify-center gap-3 mt-10"
         >
           <a
             href="#projects"
-            onClick={(e) => { e.preventDefault(); document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" }); }}
-            className="px-5 py-2.5 rounded-xl font-semibold text-white btn-glow text-sm flex items-center gap-2"
-            style={{ background: "linear-gradient(135deg, #6C63FF, #00D4FF)" }}
+            onClick={(e) => {
+              e.preventDefault();
+              document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
+            }}
+            className="px-5 py-2.5 text-sm btn-primary flex items-center gap-2"
           >
-            <FolderOpen size={15} /> Explore Projects
+            <FolderOpen size={15} strokeWidth={1.5} /> Explore Projects
           </a>
           <a
-            href="#resume"
-            onClick={(e) => { e.preventDefault(); document.getElementById("resume")?.scrollIntoView({ behavior: "smooth" }); }}
-            className="px-5 py-2.5 rounded-xl font-semibold text-sm flex items-center gap-2 transition-all hover:bg-white/5"
-            style={{ border: "1px solid rgba(108,99,255,0.4)", color: "#F0F0FF" }}
+            href={PERSONAL.resumePdf}
+            download
+            className="px-5 py-2.5 text-sm btn-secondary flex items-center gap-2"
           >
-            <FileText size={15} /> View Resume
+            <Download size={15} strokeWidth={1.5} /> Download Resume
           </a>
         </motion.div>
       </div>

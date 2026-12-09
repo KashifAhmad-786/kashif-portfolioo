@@ -4,11 +4,12 @@ import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import Chatbot from "@/components/ui/Chatbot";
+import BackToTop from "@/components/ui/BackToTop";
 import { Toaster } from "react-hot-toast";
 import { SEO, PERSONAL } from "@/lib/data";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
+const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-inter" });
+const outfit = Outfit({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-outfit" });
 
 export const metadata: Metadata = {
   title: SEO.title,
@@ -71,14 +72,15 @@ export default function RootLayout({
         <Navbar />
         <main>{children}</main>
         <Footer />
+        <BackToTop />
         <Chatbot />
         <Toaster
           position="bottom-right"
           toastOptions={{
             style: {
-              background: "#16161f",
-              color: "#F0F0FF",
-              border: "1px solid rgba(108,99,255,0.3)",
+              background: "#141B1B",
+              color: "#F2F5F4",
+              border: "1px solid #266367",
               borderRadius: "12px",
             },
           }}

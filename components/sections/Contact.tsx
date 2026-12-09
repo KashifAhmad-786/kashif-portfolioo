@@ -5,14 +5,16 @@ import emailjs from "@emailjs/browser";
 import { motion } from "framer-motion";
 import toast from "react-hot-toast";
 import { PERSONAL } from "@/lib/data";
-import { Mail, MapPin, Send, Loader2 } from "lucide-react";
+import { Mail, MapPin, Send, Loader2, Plane, Clock } from "lucide-react";
 import { FaGithub, FaLinkedinIn, FaWhatsapp } from "react-icons/fa";
 
+const EASE = [0.22, 1, 0.36, 1] as const;
+
 // EmailJS credentials — loaded from .env.local
-const EMAILJS_SERVICE_ID        = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID        ?? "";
-const EMAILJS_TEMPLATE_ID       = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID       ?? "";
+const EMAILJS_SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID ?? "";
+const EMAILJS_TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID ?? "";
 const EMAILJS_AUTOREPLY_TEMPLATE = process.env.NEXT_PUBLIC_EMAILJS_AUTOREPLY_TEMPLATE_ID ?? "";
-const EMAILJS_PUBLIC_KEY        = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY        ?? "";
+const EMAILJS_PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY ?? "";
 
 const SUBJECTS = [
   "Job Opportunity",
@@ -35,7 +37,6 @@ export default function Contact() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // --- Validation ---
     if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
       toast.error("Please fill in all required fields.");
       return;
@@ -51,7 +52,6 @@ export default function Contact() {
 
     setLoading(true);
     try {
-      // --- Email 1: Notify Kashif ---
       await emailjs.sendForm(
         EMAILJS_SERVICE_ID,
         EMAILJS_TEMPLATE_ID,
@@ -59,23 +59,22 @@ export default function Contact() {
         EMAILJS_PUBLIC_KEY
       );
 
-      // --- Email 2: Auto-reply to sender (if template configured) ---
       if (EMAILJS_AUTOREPLY_TEMPLATE) {
         await emailjs.send(
           EMAILJS_SERVICE_ID,
           EMAILJS_AUTOREPLY_TEMPLATE,
           {
-            name:    form.name,
-            email:   form.email,
-            from_name:  "Kashif Ahmad",
-            subject:    form.subject || "Your message received",
-            message:    form.message,
+            name: form.name,
+            email: form.email,
+            from_name: "Muhammad Kashif",
+            subject: form.subject || "Your message received",
+            message: form.message,
           },
           EMAILJS_PUBLIC_KEY
         );
       }
 
-      toast.success("Message sent! Check your inbox for confirmation. 🚀");
+      toast.success("Message sent. Check your inbox for confirmation.");
       setForm({ name: "", email: "", subject: "", message: "" });
     } catch (err) {
       console.error("EmailJS error:", err);
@@ -85,92 +84,81 @@ export default function Contact() {
     }
   };
 
-  const inputStyle = {
-    background: "rgba(17,17,24,0.8)",
-    border: "1px solid rgba(255,255,255,0.08)",
-    borderRadius: "12px",
-    color: "#F0F0FF",
-    padding: "12px 16px",
-    width: "100%",
-    fontSize: "0.875rem",
-    outline: "none",
-    transition: "border-color 0.2s ease",
-  };
+  const inputClassName =
+    "w-full rounded-xl border border-white/[0.08] bg-[#0B0F0F] px-4 py-3 text-sm text-[#F2F5F4] placeholder:text-[#707E7E] outline-none transition-colors focus:border-[#266367]";
 
   return (
-    <section id="contact" className="section-padding relative overflow-hidden">
-      <div className="orb orb-violet w-80 h-80 bottom-0 left-[-100px] opacity-12" />
-      <div className="orb orb-cyan   w-60 h-60 top-0 right-[-80px]  opacity-08" />
-
+    <section id="contact" className="section-padding relative bg-[#0E1313]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         {/* Title */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
+          transition={{ duration: 0.45, ease: EASE }}
           className="text-center mb-16"
         >
-          <p className="text-sm font-semibold uppercase tracking-widest mb-3" style={{ color: "#6C63FF" }}>
-            — Get In Touch —
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-bold" style={{ fontFamily: "'Outfit', sans-serif" }}>
+          <p className="section-eyebrow">Get in touch</p>
+          <h2 className="text-3xl sm:text-4xl font-semibold text-[#F2F5F4]">
             Let&apos;s Build{" "}
-            <span className="gradient-text">Something Amazing</span>
+            <span className="text-[#7FB5B7]">Something Meaningful</span>
           </h2>
-          <p className="mt-4 max-w-lg mx-auto text-sm" style={{ color: "#8888AA" }}>
-            Actively seeking React.js / Next.js / MERN Stack Developer opportunities.
-            I usually respond within 24 hours.
+          <p className="mt-4 max-w-lg mx-auto text-sm text-[#9EABAA]">
+            Actively seeking React.js, Next.js, and MERN Stack Developer opportunities.
+            I usually respond within 2 hours.
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-5 gap-10">
-
-          {/* -- Left: Details -- */}
+        <div className="grid lg:grid-cols-5 gap-8 lg:gap-10">
+          {/* Left: Details */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
+            transition={{ duration: 0.45, ease: EASE }}
             className="lg:col-span-2 space-y-6"
           >
-            {/* Availability badge */}
-            <div
-              className="flex items-center gap-3 p-4 rounded-2xl"
-              style={{ background: "rgba(34,197,94,0.08)", border: "1px solid rgba(34,197,94,0.2)" }}
-            >
-              <span className="relative flex h-3 w-3">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-green-500" />
-              </span>
+            {/* Availability card */}
+            <div className="flex items-center gap-3 p-4 rounded-2xl bg-[#141B1B] border border-[#36A672]/30">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#36A672] flex-shrink-0" />
               <div>
-                <p className="text-sm font-semibold" style={{ color: "#22c55e" }}>Open to Work</p>
-                <p className="text-xs" style={{ color: "#8888AA" }}>Available for new opportunities</p>
+                <p className="text-sm font-semibold text-[#4CC38A]">Open to Work</p>
+                <p className="text-xs text-[#9EABAA]">Available for new opportunities</p>
               </div>
             </div>
 
             {/* Contact details */}
-            <div className="glass-card p-6 space-y-4">
-              <p className="text-xs font-semibold uppercase tracking-widest mb-2" style={{ color: "#8888AA" }}>
-                Contact Details
-              </p>
+            <div className="surface-card p-6 space-y-4">
+              <p className="text-xs font-medium text-[#707E7E] mb-2">Contact details</p>
               {[
-                { icon: <Mail size={16} />, label: "Email", value: PERSONAL.email, href: `mailto:${PERSONAL.email}` },
-                { icon: <MapPin size={16} />, label: "Location", value: PERSONAL.location, href: undefined },
+                {
+                  icon: <Mail size={16} strokeWidth={1.5} />,
+                  label: "Email",
+                  value: PERSONAL.email,
+                  href: `mailto:${PERSONAL.email}`,
+                },
+                {
+                  icon: <MapPin size={16} strokeWidth={1.5} />,
+                  label: "Location",
+                  value: PERSONAL.location,
+                  href: undefined,
+                },
               ].map((d) => (
                 <div key={d.label} className="flex items-start gap-3">
-                  <div
-                    className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
-                    style={{ background: "rgba(108,99,255,0.15)", color: "#6C63FF" }}
-                  >
+                  <div className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 bg-[#153C3E] border border-[#266367] text-[#F2F5F4]">
                     {d.icon}
                   </div>
                   <div>
-                    <p className="text-xs" style={{ color: "#8888AA" }}>{d.label}</p>
+                    <p className="text-xs text-[#707E7E]">{d.label}</p>
                     {d.href ? (
-                      <a href={d.href} className="text-sm font-medium hover:text-[#6C63FF] transition-colors" style={{ color: "#F0F0FF" }}>
+                      <a
+                        href={d.href}
+                        className="text-sm font-medium text-[#F2F5F4] hover:text-[#7FB5B7] transition-colors"
+                      >
                         {d.value}
                       </a>
                     ) : (
-                      <p className="text-sm font-medium" style={{ color: "#F0F0FF" }}>{d.value}</p>
+                      <p className="text-sm font-medium text-[#F2F5F4]">{d.value}</p>
                     )}
                   </div>
                 </div>
@@ -178,42 +166,39 @@ export default function Contact() {
             </div>
 
             {/* Open to */}
-            <div className="glass-card p-6">
-              <p className="text-xs font-semibold uppercase tracking-widest mb-4" style={{ color: "#8888AA" }}>
-                Open To
-              </p>
+            <div className="surface-card p-6">
+              <p className="text-xs font-medium text-[#707E7E] mb-4">Open to</p>
               <div className="flex flex-wrap gap-2">
                 {PERSONAL.openTo.map((o) => (
                   <span
                     key={o}
-                    className="text-xs px-3 py-1.5 rounded-full font-medium"
-                    style={{ background: "rgba(108,99,255,0.12)", border: "1px solid rgba(108,99,255,0.25)", color: "#6C63FF" }}
+                    className="text-xs px-3 py-1.5 rounded-md font-medium bg-[#153C3E] border border-[#266367] text-[#F2F5F4]"
                   >
                     {o}
                   </span>
                 ))}
                 {PERSONAL.willingToRelocate && (
-                  <span
-                    className="text-xs px-3 py-1.5 rounded-full font-medium"
-                    style={{ background: "rgba(0,212,255,0.08)", border: "1px solid rgba(0,212,255,0.2)", color: "#00D4FF" }}
-                  >
-                    ✈️ Willing to Relocate
+                  <span className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-md font-medium bg-[#101516] border border-[#266367]/60 text-[#D4E4E3]">
+                    <Plane size={12} strokeWidth={1.5} className="text-[#7FB5B7]" />
+                    Willing to Relocate
                   </span>
                 )}
               </div>
             </div>
 
             {/* Social links */}
-            <div className="glass-card p-6">
-              <p className="text-xs font-semibold uppercase tracking-widest mb-4" style={{ color: "#8888AA" }}>
-                Connect With Me
-              </p>
+            <div className="surface-card p-6">
+              <p className="text-xs font-medium text-[#707E7E] mb-4">Connect with me</p>
               <div className="flex gap-3">
                 {[
-                  { icon: <FaGithub size={18} />, href: PERSONAL.github, label: "GitHub" },
+                  { icon: <FaGithub size={17} />, href: PERSONAL.github, label: "GitHub" },
                   { icon: <FaLinkedinIn size={16} />, href: PERSONAL.linkedin, label: "LinkedIn" },
-                  { icon: <Mail size={18} />, href: `mailto:${PERSONAL.email}`, label: "Email" },
-                  { icon: <FaWhatsapp size={18} />, href: `https://wa.me/${PERSONAL.phone.replace(/[^0-9]/g, "")}`, label: "WhatsApp" },
+                  { icon: <Mail size={17} strokeWidth={1.5} />, href: `mailto:${PERSONAL.email}`, label: "Email" },
+                  {
+                    icon: <FaWhatsapp size={17} />,
+                    href: `https://wa.me/${PERSONAL.phone.replace(/[^0-9]/g, "")}`,
+                    label: "WhatsApp",
+                  },
                 ].map((s) => (
                   <a
                     key={s.label}
@@ -221,8 +206,7 @@ export default function Contact() {
                     target={s.href.startsWith("mailto") ? undefined : "_blank"}
                     rel="noopener noreferrer"
                     aria-label={s.label}
-                    className="p-3 rounded-xl border text-[#8888AA] hover:text-white transition-all duration-200 hover:border-[#6C63FF] hover:shadow-[0_0_15px_rgba(108,99,255,0.3)]"
-                    style={{ borderColor: "rgba(255,255,255,0.08)", background: "rgba(22,22,31,0.8)" }}
+                    className="p-3 rounded-lg border border-white/[0.08] bg-[#101516] text-[#9EABAA] hover:text-[#F2F5F4] hover:bg-[#153C3E] hover:border-[#266367] transition-colors"
                   >
                     {s.icon}
                   </a>
@@ -231,27 +215,22 @@ export default function Contact() {
             </div>
           </motion.div>
 
-          {/* -- Right: Form -- */}
+          {/* Right: Form */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
+            transition={{ duration: 0.45, delay: 0.08, ease: EASE }}
             className="lg:col-span-3"
           >
-            <form
-              ref={formRef}
-              onSubmit={handleSubmit}
-              className="glass-card p-8 space-y-5"
-            >
-              <p className="font-semibold text-lg mb-2" style={{ fontFamily: "'Outfit', sans-serif", color: "#F0F0FF" }}>
-                Send a Message
-              </p>
+            <form ref={formRef} onSubmit={handleSubmit} className="surface-card p-6 sm:p-8 space-y-5">
+              <p className="font-semibold text-lg text-[#F2F5F4]">Send a message</p>
 
               {/* Name + Email row */}
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium mb-2" style={{ color: "#8888AA" }}>
-                    Your Name <span style={{ color: "#FF6584" }}>*</span>
+                  <label className="block text-xs font-medium mb-2 text-[#9EABAA]">
+                    Your Name <span className="text-[#D15B66]">*</span>
                   </label>
                   <input
                     type="text"
@@ -260,14 +239,12 @@ export default function Contact() {
                     onChange={handleChange}
                     placeholder="Name"
                     required
-                    style={inputStyle}
-                    onFocus={(e) => (e.target.style.borderColor = "#6C63FF")}
-                    onBlur={(e) => (e.target.style.borderColor = "rgba(255,255,255,0.08)")}
+                    className={inputClassName}
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium mb-2" style={{ color: "#8888AA" }}>
-                    Email Address <span style={{ color: "#FF6584" }}>*</span>
+                  <label className="block text-xs font-medium mb-2 text-[#9EABAA]">
+                    Email Address <span className="text-[#D15B66]">*</span>
                   </label>
                   <input
                     type="email"
@@ -276,48 +253,44 @@ export default function Contact() {
                     onChange={handleChange}
                     placeholder="Email"
                     required
-                    style={inputStyle}
-                    onFocus={(e) => (e.target.style.borderColor = "#6C63FF")}
-                    onBlur={(e) => (e.target.style.borderColor = "rgba(255,255,255,0.08)")}
+                    className={inputClassName}
                   />
                 </div>
               </div>
 
               {/* Subject */}
               <div>
-                <label className="block text-xs font-medium mb-2" style={{ color: "#8888AA" }}>
-                  Subject
-                </label>
+                <label className="block text-xs font-medium mb-2 text-[#9EABAA]">Subject</label>
                 <select
                   name="subject"
                   value={form.subject}
                   onChange={handleChange}
-                  style={{ ...inputStyle, cursor: "pointer" }}
-                  onFocus={(e) => (e.target.style.borderColor = "#6C63FF")}
-                  onBlur={(e) => (e.target.style.borderColor = "rgba(255,255,255,0.08)")}
+                  className={`${inputClassName} cursor-pointer`}
                 >
-                  <option value="" style={{ background: "#111118" }}>Select a subject…</option>
+                  <option value="" className="bg-[#101516]">
+                    Select a subject…
+                  </option>
                   {SUBJECTS.map((s) => (
-                    <option key={s} value={s} style={{ background: "#111118" }}>{s}</option>
+                    <option key={s} value={s} className="bg-[#101516]">
+                      {s}
+                    </option>
                   ))}
                 </select>
               </div>
 
               {/* Message */}
               <div>
-                <label className="block text-xs font-medium mb-2" style={{ color: "#8888AA" }}>
-                  Message <span style={{ color: "#FF6584" }}>*</span>
+                <label className="block text-xs font-medium mb-2 text-[#9EABAA]">
+                  Message <span className="text-[#D15B66]">*</span>
                 </label>
                 <textarea
                   name="message"
                   value={form.message}
                   onChange={handleChange}
                   rows={6}
-                  placeholder="Tell me about your project, opportunity, or just say hi!"
+                  placeholder="Tell me about your project or opportunity."
                   required
-                  style={{ ...inputStyle, resize: "vertical", minHeight: 140 }}
-                  onFocus={(e) => (e.target.style.borderColor = "#6C63FF")}
-                  onBlur={(e) => (e.target.style.borderColor = "rgba(255,255,255,0.08)")}
+                  className={`${inputClassName} resize-y min-h-[140px]`}
                 />
               </div>
 
@@ -325,18 +298,22 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl font-semibold text-white btn-glow transition-all disabled:opacity-60 disabled:cursor-not-allowed"
-                style={{ background: "linear-gradient(135deg, #6C63FF, #00D4FF)" }}
+                className="w-full flex items-center justify-center gap-2 py-3.5 text-sm btn-primary disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {loading ? (
-                  <><Loader2 size={16} className="animate-spin" /> Sending…</>
+                  <>
+                    <Loader2 size={16} className="animate-spin" /> Sending…
+                  </>
                 ) : (
-                  <><Send size={16} /> Send Message</>
+                  <>
+                    <Send size={16} strokeWidth={1.5} /> Send Message
+                  </>
                 )}
               </button>
 
-              <p className="text-center text-xs" style={{ color: "#8888AA" }}>
-                ⏱️ Response time: {PERSONAL.responseTime}
+              <p className="text-center text-xs flex items-center justify-center gap-1.5 text-[#707E7E]">
+                <Clock size={13} strokeWidth={1.5} />
+                Response time: {PERSONAL.responseTime}
               </p>
             </form>
           </motion.div>

@@ -5,20 +5,18 @@ import { PERSONAL } from "@/lib/data";
 import { Menu, X, Download } from "lucide-react";
 
 const NAV_LINKS = [
-  { label: "Home",           href: "#home" },
-  { label: "About",          href: "#about" },
-  { label: "Skills",         href: "#skills" },
-  { label: "Projects",       href: "#projects" },
-  { label: "Experience",     href: "#experience" },
-  { label: "Certifications", href: "#certifications" },
-  { label: "Resume",         href: "#resume" },
-  { label: "Contact",        href: "#contact" },
+  { label: "Home",       href: "#home" },
+  { label: "About",      href: "#about" },
+  { label: "Skills",     href: "#skills" },
+  { label: "Projects",   href: "#projects" },
+  { label: "Experience", href: "#experience" },
+  { label: "Contact",    href: "#contact" },
 ];
 
 export default function Navbar() {
-  const [scrolled,  setScrolled]  = useState(false);
-  const [mobileOpen, setMobile]   = useState(false);
-  const [active,    setActive]    = useState("home");
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobile] = useState(false);
+  const [active, setActive] = useState("home");
   const ticking = useRef(false);
 
   useEffect(() => {
@@ -28,7 +26,6 @@ export default function Navbar() {
           const scrollTop = window.scrollY;
           setScrolled(scrollTop > 60);
 
-          // Scroll spy
           const sections = NAV_LINKS.map((l) => l.href.replace("#", ""));
           for (const id of [...sections].reverse()) {
             const el = document.getElementById(id);
@@ -48,51 +45,110 @@ export default function Navbar() {
 
   const handleNavClick = (href: string) => {
     setMobile(false);
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
+    if (href === "#home") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    const el = document.querySelector<HTMLElement>(href);
+    if (el) {
+      const top = el.getBoundingClientRect().top + window.scrollY - 64;
+      window.scrollTo({ top, behavior: "smooth" });
+    }
   };
 
   return (
-    <>
-      {/* -- Navbar -- */}
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled
-            ? "backdrop-blur-xl border-b border-white/[0.07] py-3"
-            : "py-5"
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color] duration-200 ${
+        scrolled
+          ? "backdrop-blur-md border-b border-white/[0.08] bg-[#0B0F0F]/95"
+          : "bg-transparent"
+      }`}
+    >
+      <nav
+        className={`max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between transition-[height] duration-200 ${
+          scrolled ? "h-16" : "h-20"
         }`}
-        style={{ background: scrolled ? "rgba(10,10,15,0.85)" : "transparent" }}
       >
-        <nav className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between">
-          {/* Logo */}
-          <a
-            href="#home"
-            onClick={(e) => { e.preventDefault(); handleNavClick("#home"); }}
-            className="font-outfit font-bold text-xl select-none"
-            style={{ fontFamily: "'Outfit', sans-serif" }}
+        {/* Logo */}
+        <a
+          href="#home"
+          onClick={(e) => { e.preventDefault(); handleNavClick("#home"); }}
+          className="flex items-center gap-2.5 select-none group"
+        >
+          <span className="w-8 h-8 rounded-lg bg-[#153C3E] border border-[#266367] flex items-center justify-center text-xs font-semibold text-[#F2F5F4]">
+            MK
+          </span>
+          <span
+            className="font-semibold text-lg text-[#F2F5F4] tracking-tight"
+            style={{ fontFamily: "var(--font-outfit), 'Outfit', sans-serif" }}
           >
-            <span className="gradient-text">Kashif Ahmad</span>
-          </a>
+            Muhammad Kashif
+          </span>
+        </a>
 
-          {/* Desktop Links */}
-          <ul className="hidden lg:flex items-center gap-1">
+        {/* Desktop Links */}
+        <ul className="hidden lg:flex items-center gap-1">
+          {NAV_LINKS.map((link) => {
+            const id = link.href.replace("#", "");
+            const isActive = active === id;
+            return (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  onClick={(e) => { e.preventDefault(); handleNavClick(link.href); }}
+                  className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors duration-150 ${
+                    isActive
+                      ? "bg-[#153C3E] text-[#F2F5F4] border border-[#266367]"
+                      : "text-[#9EABAA] hover:text-[#F2F5F4] hover:bg-white/[0.04] border border-transparent"
+                  }`}
+                >
+                  {link.label}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+
+        {/* CTA + Hamburger */}
+        <div className="flex items-center gap-3">
+          <a
+            href={PERSONAL.resumePdf}
+            download
+            className="hidden sm:inline-flex items-center gap-2 px-4 py-2 text-sm btn-primary"
+          >
+            <Download size={15} strokeWidth={1.75} /> Hire Me
+          </a>
+          <button
+            className="lg:hidden p-2 rounded-lg text-[#9EABAA] hover:text-[#F2F5F4] hover:bg-white/[0.05] transition-colors"
+            onClick={() => setMobile((p) => !p)}
+            aria-label="Toggle menu"
+          >
+            {mobileOpen ? <X size={22} strokeWidth={1.5} /> : <Menu size={22} strokeWidth={1.5} />}
+          </button>
+        </div>
+      </nav>
+
+      {/* Mobile Drawer */}
+      <div
+        className={`lg:hidden overflow-hidden transition-[max-height,opacity] duration-200 ${
+          mobileOpen ? "max-h-[600px] opacity-100" : "max-h-0 opacity-0"
+        }`}
+      >
+        <div className="mx-4 mt-2 mb-4 rounded-2xl border border-white/[0.08] bg-[#101516] p-4 shadow-xl shadow-black/40">
+          <ul className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => {
               const id = link.href.replace("#", "");
+              const isActive = active === id;
               return (
                 <li key={link.href}>
                   <a
                     href={link.href}
                     onClick={(e) => { e.preventDefault(); handleNavClick(link.href); }}
-                    className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 ${
-                      active === id
-                        ? "text-white"
-                        : "text-[#8888AA] hover:text-white"
+                    className={`block px-4 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                      isActive
+                        ? "bg-[#153C3E] text-[#F2F5F4] border border-[#266367]"
+                        : "text-[#9EABAA] hover:text-[#F2F5F4] hover:bg-white/[0.04]"
                     }`}
-                    style={
-                      active === id
-                        ? { color: "#6C63FF" }
-                        : {}
-                    }
                   >
                     {link.label}
                   </a>
@@ -100,71 +156,17 @@ export default function Navbar() {
               );
             })}
           </ul>
-
-          {/* CTA + Hamburger */}
-          <div className="flex items-center gap-3">
+          <div className="mt-4 pt-4 border-t border-white/[0.08]">
             <a
               href={PERSONAL.resumePdf}
               download
-              className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-white btn-glow"
-              style={{ background: "linear-gradient(135deg, #6C63FF, #00D4FF)" }}
+              className="flex items-center justify-center gap-2 w-full py-2.5 text-sm btn-primary"
             >
-              <Download size={14} /> Hire Me
+              <Download size={15} strokeWidth={1.75} /> Hire Me
             </a>
-            <button
-              className="lg:hidden p-2 rounded-lg text-[#8888AA] hover:text-white transition-colors"
-              onClick={() => setMobile((p) => !p)}
-              aria-label="Toggle menu"
-            >
-              {mobileOpen ? <X size={22} /> : <Menu size={22} />}
-            </button>
-          </div>
-        </nav>
-
-        {/* -- Mobile Drawer -- */}
-        <div
-          className={`lg:hidden overflow-hidden transition-all duration-300 ease-in-out ${
-            mobileOpen ? "max-h-[600px] opacity-100" : "max-h-0 opacity-0"
-          }`}
-        >
-          <div
-            className="mx-4 mt-2 mb-4 rounded-2xl border border-white/[0.07] p-4"
-            style={{ background: "rgba(17,17,24,0.95)", backdropFilter: "blur(16px)" }}
-          >
-            <ul className="flex flex-col gap-1">
-              {NAV_LINKS.map((link) => {
-                const id = link.href.replace("#", "");
-                return (
-                  <li key={link.href}>
-                    <a
-                      href={link.href}
-                      onClick={(e) => { e.preventDefault(); handleNavClick(link.href); }}
-                      className={`block px-4 py-2.5 rounded-xl text-sm font-medium transition-all ${
-                        active === id
-                          ? "text-white"
-                          : "text-[#8888AA] hover:text-white hover:bg-white/5"
-                      }`}
-                      style={active === id ? { color: "#6C63FF", background: "rgba(108,99,255,0.1)" } : {}}
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-            <div className="mt-4 pt-4 border-t border-white/[0.07]">
-              <a
-                href={PERSONAL.resumePdf}
-                download
-                className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-sm font-semibold text-white"
-                style={{ background: "linear-gradient(135deg, #6C63FF, #00D4FF)" }}
-              >
-                <Download size={14} /> Hire Me
-              </a>
-            </div>
           </div>
         </div>
-      </header>
-    </>
+      </div>
+    </header>
   );
 }

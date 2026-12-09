@@ -5,26 +5,22 @@
 
 
 export const PERSONAL = {
-  name: "Kashif Ahmad",
-  title: "MERN Stack Developer",
+  name: "Muhammad Kashif",
+  title: "Full Stack Developer & AI Automation Specialist",
   tagline:
-    "Building Scalable MERN Stack Applications & Solving Real-World Problems with AI-Powered Development",
-  bio: `I am a passionate developer focused on building practical web applications that solve real
-business problems. My journey started with frontend development using React.js and gradually
-expanded into full-stack development with Node.js, Express.js, and MongoDB.
+    "Building Scalable Full Stack Applications, AI ChatBots & n8n Workflow Automation",
+  bio: `I am Muhammad Kashif, a Full Stack Developer and AI Automation Specialist focused on building scalable web applications and intelligent automation systems using React.js, Next.js, Node.js, Express.js, and MongoDB.
 
-Rather than only creating portfolio demos, I enjoy building systems that involve authentication,
-dashboards, data management, API integration, and deployment. I also actively adopt AI tools
-to improve productivity and deliver features faster.`,
+Beyond traditional web applications, I design end-to-end AI integrations, custom AI ChatBots, and n8n workflow solutions that automate business operations, connect APIs, and streamline real-world workflows.`,
   location: "Lahore, Punjab, Pakistan",
   email: "17kashifahmad@gmail.com",
   github: "https://github.com/KashifAhmad-786",         // ← Replace with your link
   linkedin: "https://www.linkedin.com/in/muhammad-kashif167",  // ← Replace with your link
   resumePdf: "/resume.pdf",                          // ← Place resume.pdf in /public
   avatar: "/kashif.jpeg",                             // ← Place avatar.jpg in /public
-  openTo: ["Remote", "On-site", "Internship", "Full-Time"],
+  openTo: ["Remote", "On-site", "Full-Time"],
   willingToRelocate: true,
-  responseTime: "Within 24 hours",
+  responseTime: "Within 2 hours",
   availableNow: true,
   phone: "+923019418167",
 };
@@ -32,17 +28,17 @@ to improve productivity and deliver features faster.`,
 export const METRICS = [
   { value: "10+", label: "Real-World Projects" },
   { value: "2+", label: "Years Experience" },
-  { value: "10+", label: "Deployed Apps" },
+  { value: "10+", label: "Deployed Web Applications" },
   { value: "100%", label: "On-site Ready" },
 ];
 
 export const CAREER_PATH = [
-  "Frontend",
-  "React.js",
-  "Next.js",
-  "Backend",
   "MERN Stack",
+  "Next.js Specialist",
+  "Full Stack Engineer",
   "AI Integration",
+  "AI Workflow Automation",
+  "N8N Workflow Solution",
 ];
 
 export const EDUCATION = {
@@ -53,17 +49,16 @@ export const EDUCATION = {
 };
 
 export const ABOUT_ACHIEVEMENTS = [
-  { icon: "🚀", value: "10+", label: "Real-Time Projects Deployed" },
-  { icon: "🏗️", value: "10+", label: "Complete Real Time Apps" },
-  { icon: "🔐", value: "5+", label: "Auth Flows & Admin Panels Built" },
-  { icon: "🤖", value: "Daily", label: "AI Tools in Workflow" },
+  { icon: "rocket", value: "10+", label: "Real-World Projects Built" },
+  { icon: "layers", value: "10+", label: "Deployed AI Workflows" },
+  { icon: "shield", value: "5+", label: "Auth Flows & Admin Panels" },
+  { icon: "cpu", value: "Daily", label: "n8n & AI ChatBot Solutions" },
 ];
 
 export const SKILLS = [
   {
     category: "Frontend",
-    icon: "🎨",
-    color: "from-violet-500 to-purple-600",
+    icon: "layout",
     items: [
       "React.js",
       "Next.js",
@@ -77,8 +72,7 @@ export const SKILLS = [
   },
   {
     category: "Backend",
-    icon: "⚙️",
-    color: "from-cyan-500 to-blue-600",
+    icon: "server",
     items: [
       "Node.js",
       "Express.js",
@@ -90,14 +84,12 @@ export const SKILLS = [
   },
   {
     category: "Database",
-    icon: "🗄️",
-    color: "from-emerald-500 to-teal-600",
+    icon: "database",
     items: ["MongoDB", "MongoDB Atlas", "Mongoose", "MySQL (Basic)"],
   },
   {
     category: "Tools & Deploy",
-    icon: "🚀",
-    color: "from-orange-500 to-red-500",
+    icon: "wrench",
     items: [
       "Git / GitHub",
       "Vercel",
@@ -110,8 +102,7 @@ export const SKILLS = [
   },
   {
     category: "AI & Productivity",
-    icon: "🤖",
-    color: "from-pink-500 to-rose-600",
+    icon: "cpu",
     items: [
       "AI-Assisted Development",
       "Code Generation Workflows",
@@ -121,14 +112,49 @@ export const SKILLS = [
   },
   {
     category: "Soft Skills",
-    icon: "🧠",
-    color: "from-yellow-500 to-amber-600",
+    icon: "users",
     items: [
       "Problem-Solving",
       "Self-Learning",
       "Communication",
       "Team Collaboration",
       "Agile Mindset",
+    ],
+  },
+  {
+    category: "AI Tools",
+    icon: "bot",
+    items: [
+      "Claude / Claude Code",
+      "Cursor AI",
+      "GitHub Copilot",
+      "ChatGPT",
+      "Prompt Engineering",
+      "AI Code Review",
+    ],
+  },
+  {
+    category: "AI Workflow Automation",
+    icon: "workflow",
+    items: [
+      "LLM API Integration",
+      "RAG Pipelines",
+      "Webhook Orchestration",
+      "AI Agent Workflows",
+      "Automated Data Sync",
+      "API Chaining",
+    ],
+  },
+  {
+    category: "n8n Workflow Specialist",
+    icon: "gitbranch",
+    items: [
+      "n8n Workflow Design",
+      "Webhook Triggers",
+      "HTTP Request Nodes",
+      "AI Chat & Agent Nodes",
+      "Email & CRM Automation",
+      "Error Handling & Retries",
     ],
   },
 ];
@@ -254,13 +280,12 @@ export const PROJECTS = [
 
 export const EXPERIENCE = [
   {
-    role: "Freelance MERN Stack Developer",
+    role: "Freelance Full Stack Developer",
     company: "Self-Employed",
     type: "Freelance",
     period: "2024 – Present",
     current: true,
-    icon: "💼",
-    color: "from-violet-500 to-purple-600",
+    icon: "briefcase",
     responsibilities: [
       "Develop responsive React.js and Next.js interfaces for clients",
       "Integrate REST APIs with frontend applications",
@@ -279,8 +304,7 @@ export const EXPERIENCE = [
     type: "Internship",
     period: "2026",
     current: false,
-    icon: "🏢",
-    color: "from-cyan-500 to-blue-600",
+    icon: "building",
     responsibilities: [
       "Worked on React.js frontend tasks and component development",
       "Participated in code reviews and mentorship sessions",
@@ -294,83 +318,12 @@ export const EXPERIENCE = [
   },
 ];
 
-export const LEARNING = [
-  {
-    title: "Advanced React.js Patterns",
-    icon: "⚛️",
-    status: "active",
-    description: "Custom hooks, compound components, render props, and performance optimization.",
-  },
-  {
-    title: "Next.js App Router",
-    icon: "▲",
-    status: "active",
-    description: "Server components, streaming, parallel routes, and the new data fetching paradigm.",
-  },
-  {
-    title: "Node.js Backend Architecture",
-    icon: "🟢",
-    status: "active",
-    description: "Scalable API design, microservices patterns, and production-grade error handling.",
-  },
-  {
-    title: "MongoDB Performance & Schema Design",
-    icon: "🍃",
-    status: "active",
-    description: "Indexing strategies, aggregation pipelines, and optimized schema patterns.",
-  },
-  {
-    title: "Authentication & Security",
-    icon: "🔐",
-    status: "active",
-    description: "JWT, OAuth 2.0, session management, and web security best practices.",
-  },
-  {
-    title: "Docker & DevOps",
-    icon: "🐳",
-    status: "learning",
-    description: "Containerization, Docker Compose, and CI/CD pipeline fundamentals.",
-  },
-  {
-    title: "AI Integration in Web Apps",
-    icon: "🤖",
-    status: "active",
-    description: "Integrating LLM APIs, prompt engineering, and AI-enhanced UX patterns.",
-  },
-  {
-    title: "System Design",
-    icon: "🏗️",
-    status: "learning",
-    description: "Scalability fundamentals, CAP theorem, database sharding, and caching strategies.",
-  },
-];
-
-export const RESUME_SKILLS = [
-  "React.js",
-  "Next.js",
-  "Node.js",
-  "Express.js",
-  "RESTful APIs",
-  "API Design",
-  "Responsive Design",
-  "MongoDB / Atlas",
-  "Tailwind CSS",
-  "REST APIs",
-  "Authentication",
-  "Git / GitHub",
-  "Database Design",
-  "Problem Solving",
-  "AI Integration",
-  "Vercel",
-  "Hostinger",
-];
-
 export const SEO = {
-  title: "Kashif Ahmad | MERN Developer",
+  title: "Muhammad Kashif | Full Stack Developer",
   description:
-    "Kashif Ahmad is a MERN Stack Developer from Bahawalpur, Pakistan specializing in React.js, Next.js, Node.js, Express.js, and MongoDB. Available for remote, internship, and full-time opportunities.",
+    "Muhammad Kashif is a Full Stack Developer from Bahawalpur, Pakistan specializing in Full Stack, AI Integration, AI Workflow Automation, N8N Workflow Specialist. Available for remote, On-site and full-time opportunities.",
   keywords:
-    "MERN Stack Developer Pakistan, React.js Developer, Next.js Developer, Full Stack JavaScript Developer, Node.js Developer, MongoDB Atlas, Tailwind CSS, REST API Developer, AI Web Integration, Freelance MERN Developer, Remote Developer Pakistan",
+    "Full Stack Developer Pakistan, React.js Developer, Next.js Developer, Full Stack JavaScript Developer, Node.js Developer, MongoDB Atlas, Tailwind CSS, REST API Developer, AI Web Integration, Freelance Full Stack Developer, Remote Developer Pakistan",
   url: "https://kashifahmad.vercel.app", // ← Update with your actual domain
   ogImage: "/og-image.png",
 };
