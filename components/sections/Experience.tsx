@@ -110,31 +110,6 @@ export default function Experience() {
             ))}
           </div>
         </div>
-
-        {/* CTAs */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.4, delay: 0.15, ease: EASE }}
-          className="flex flex-wrap justify-center gap-3 mt-12"
-        >
-          <a
-            href={PERSONAL.resumePdf}
-            download
-            className="px-5 py-2.5 text-sm btn-primary flex items-center gap-2"
-          >
-            <Download size={15} strokeWidth={1.5} /> Download Full Resume
-          </a>
-          <a
-            href={PERSONAL.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-5 py-2.5 text-sm btn-secondary flex items-center gap-2"
-          >
-            LinkedIn
-          </a>
-        </motion.div>
       </div>
     </section>
   );

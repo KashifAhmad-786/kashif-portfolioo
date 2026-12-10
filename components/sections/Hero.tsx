@@ -108,10 +108,10 @@ export default function Hero() {
             >
               Specializing in{" "}
               <span className="text-[#F2F5F4] font-medium">
-                Full Stack, AI Integration, AI Workflow Automation, N8N Workflow Specialist.
+                Full Stack, AI Integration, AI Workflow Automation, N8N Workflow Specialist
               </span>
               , and{" "}
-              <span className="text-[#F2F5F4] font-medium">AI ChatBot</span>. Building
+              <span className="text-[#F2F5F4] font-medium">RAG Based ChatBot</span>. Building
               reliable, responsive web applications with clean architecture and
               AI-assisted engineering workflows.
             </motion.p>

@@ -316,6 +316,25 @@ export const EXPERIENCE = [
       "Improved team collaboration & code review skills",
     ],
   },
+  {
+    role: "AI Automation Intern",
+    company: "Remote",
+    type: "Internship",
+    period: "2026",
+    current: false,
+    icon: "briefcase",
+    responsibilities: [
+      "Designed and maintained AI-powered workflow automations",
+      "Built n8n workflows using webhooks, APIs, and HTTP request nodes",
+      "Integrated AI chatbots and automated business operations",
+      "Handled workflow debugging, error handling, and data routing",
+      "Tested automation workflows and improved process reliability",
+    ],
+    achievements: [
+      "Built practical AI workflow automation solutions",
+      "Improved API and workflow orchestration skills",
+    ],
+  },
 ];
 
 export const SEO = {

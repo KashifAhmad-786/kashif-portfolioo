@@ -32,12 +32,12 @@ const CATEGORY_ICONS: Record<string, React.ReactNode> = {
   gitbranch: <GitBranch size={18} strokeWidth={1.5} />,
 };
 
-const HIGHLIGHTS = [
-  { icon: <Monitor size={18} strokeWidth={1.5} />, text: "20+ responsive React/Next.js pages built" },
-  { icon: <Plug size={18} strokeWidth={1.5} />, text: "Multiple REST APIs integrated across projects" },
-  { icon: <Database size={18} strokeWidth={1.5} />, text: "MongoDB Atlas databases for production apps" },
-  { icon: <Cpu size={18} strokeWidth={1.5} />, text: "AI tools used daily to accelerate development" },
-];
+// const HIGHLIGHTS = [
+//   { icon: <Monitor size={18} strokeWidth={1.5} />, text: "20+ responsive React/Next.js pages built" },
+//   { icon: <Plug size={18} strokeWidth={1.5} />, text: "Multiple REST APIs integrated across projects" },
+//   { icon: <Database size={18} strokeWidth={1.5} />, text: "MongoDB Atlas databases for production apps" },
+//   { icon: <Cpu size={18} strokeWidth={1.5} />, text: "AI tools used daily to accelerate development" },
+// ];
 
 export default function Skills() {
   return (
@@ -54,7 +54,7 @@ export default function Skills() {
           <p className="section-eyebrow">Technical skills</p>
           <h2 className="text-3xl sm:text-4xl font-semibold text-[#F2F5F4]">
             Skills Focused on{" "}
-            <span className="text-[#7FB5B7]">Modern Web Development</span>
+            <span className="text-[#7FB5B7]">Modern AI Development</span>
           </h2>
           <p className="mt-4 max-w-xl mx-auto text-sm text-[#9EABAA]">
             A curated stack for building scalable, production-ready applications from UI to database.
@@ -96,7 +96,7 @@ export default function Skills() {
         </div>
 
         {/* Highlights Strip */}
-        <motion.div
+        {/* <motion.div
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -113,34 +113,7 @@ export default function Skills() {
               </div>
             ))}
           </div>
-        </motion.div>
-
-        {/* CTAs */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.4, delay: 0.15, ease: EASE }}
-          className="flex flex-wrap justify-center gap-3 mt-10"
-        >
-          <a
-            href="#projects"
-            onClick={(e) => {
-              e.preventDefault();
-              document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
-            }}
-            className="px-5 py-2.5 text-sm btn-primary flex items-center gap-2"
-          >
-            <FolderOpen size={15} strokeWidth={1.5} /> Explore Projects
-          </a>
-          <a
-            href={PERSONAL.resumePdf}
-            download
-            className="px-5 py-2.5 text-sm btn-secondary flex items-center gap-2"
-          >
-            <Download size={15} strokeWidth={1.5} /> Download Resume
-          </a>
-        </motion.div>
+        </motion.div> */}
       </div>
     </section>
   );

@@ -5,12 +5,13 @@ import { PERSONAL } from "@/lib/data";
 import { Menu, X, Download } from "lucide-react";
 
 const NAV_LINKS = [
-  { label: "Home",       href: "#home" },
-  { label: "About",      href: "#about" },
-  { label: "Skills",     href: "#skills" },
-  { label: "Projects",   href: "#projects" },
-  { label: "Experience", href: "#experience" },
-  { label: "Contact",    href: "#contact" },
+  { label: "Home",          href: "#home" },
+  { label: "About",         href: "#about" },
+  { label: "Skills",        href: "#skills" },
+  { label: "Projects",      href: "#projects" },
+  { label: "AI Automation", href: "#ai-automation" },
+  { label: "Experience",    href: "#experience" },
+  { label: "Contact",       href: "#contact" },
 ];
 
 export default function Navbar() {
