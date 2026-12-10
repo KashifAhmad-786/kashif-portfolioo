@@ -338,7 +338,7 @@ export const EXPERIENCE = [
 ];
 
 export const SEO = {
-  title: "Full Stack | AI Automation",
+  title: "Full Stack Dev | AI Automation",
   description:
     "Muhammad Kashif is a Full Stack Developer from Bahawalpur, Pakistan specializing in Full Stack, AI Integration, AI Workflow Automation, N8N Workflow Specialist. Available for remote, On-site and full-time opportunities.",
   keywords:

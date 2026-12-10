@@ -83,7 +83,7 @@ export default function Navbar() {
             className="font-semibold text-lg text-[#F2F5F4] tracking-tight"
             style={{ fontFamily: "var(--font-outfit), 'Outfit', sans-serif" }}
           >
-            Muhammad Kashif
+            MUHAMMAD KASHIF
           </span>
         </a>
 
